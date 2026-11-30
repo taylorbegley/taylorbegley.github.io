@@ -380,7 +380,8 @@ def build() -> None:
     )
     (OUT / ".nojekyll").write_text("", encoding="utf-8")   # tells GitHub to serve the files exactly as they are
     # CNAME tells GitHub which web address this site answers to (taken from url in site.toml).
-    (OUT / "CNAME").write_text(urlsplit(site["url"]).hostname + "\n", encoding="utf-8", newline="\n")
+    # (No line break at the end: that is how GitHub itself writes this file.)
+    (OUT / "CNAME").write_text(urlsplit(site["url"]).hostname, encoding="utf-8")
 
     if not indexable:
         print("Note: search engines are asked NOT to list this site (indexable = false in site.toml).")
