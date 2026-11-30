@@ -57,9 +57,57 @@ def join_names(names: list[str]) -> str:
     return ", ".join(names[:-1]) + f", and {names[-1]}"
 
 
+# ------------------------------------------------------------------ BibTeX
+
+def tex(text: str) -> str:
+    """Write text the way a .bib file expects it (LaTeX quotes, dashes, and escapes)."""
+    text = tidy(text)
+    for old, new in (("\\", ""), ("&", r"\&"), ("%", r"\%"), ("“", "``"), ("”", "''"),
+                     ("‘", "`"), ("’", "'"), ("—", "---"), ("–", "--")):
+        text = text.replace(old, new)
+    return text
+
+
+def bib_name(name: str, overrides: dict) -> str:
+    """'Daniel Weagley' -> 'Weagley, Daniel', unless [bib_names] gives the published form."""
+    if name in overrides:
+        return overrides[name]
+    first, _, last = name.rpartition(" ")
+    return f"{last}, {first}" if first else name
+
+
+def bib_key(p: dict) -> str:
+    year = p.get("year", "").lower()
+    words = [w for w in re.findall(r"[a-z]+", p["title"].lower()) if w not in ("the", "a", "an")]
+    return f"begley{year}{words[0]}"
+
+
+def bibtex(p: dict, person: dict, overrides: dict) -> str:
+    """One paper as a BibTeX entry: @article if it has a journal, @unpublished otherwise."""
+    authors = [person["bib_name"]] + [bib_name(n, overrides) for n in p.get("coauthors", [])]
+    year = p.get("year", "")
+    fields = [("author", " and ".join(authors)), ("title", "{" + tex(p["title"]) + "}")]
+    if p.get("journal"):
+        kind = "article"
+        fields += [("journal", tex(p["journal"])), ("year", year.lower() if year.lower() == "forthcoming" else year)]
+        m = re.match(r"^(\d+)\((\d+)\):\s*(\d+)\D+(\d+)$", p.get("details", ""))
+        if m:
+            fields += [("volume", m.group(1)), ("number", m.group(2)), ("pages", f"{m.group(3)}--{m.group(4)}")]
+        if "doi.org/" in p.get("url", ""):
+            fields.append(("doi", p["url"].split("doi.org/", 1)[1]))
+    else:
+        kind = "unpublished"
+        fields += [("year", year), ("note", "Working paper")]
+        if p.get("ssrn") or p.get("url"):
+            fields.append(("url", p.get("ssrn") or p["url"]))
+    width = max(len(k) for k, _ in fields)
+    body = ",\n".join(f"  {k.ljust(width)} = {{{v}}}" for k, v in fields)
+    return f"@{kind}{{{bib_key(p)},\n{body}\n}}"
+
+
 # ------------------------------------------------------------------ papers
 
-def render_paper(p: dict) -> str:
+def render_paper(p: dict, bib: str = "") -> str:
     title = esc(tidy(p["title"]))
     url = p.get("url") or p.get("ssrn") or ""
     ssrn = p.get("ssrn", "")
@@ -94,6 +142,26 @@ def render_paper(p: dict) -> str:
         links.append(f'<a class="paper-link" href="{esc(url)}">Journal</a>')
     if ssrn:
         links.append(f'<a class="paper-link" href="{esc(ssrn)}">SSRN</a>')
+    # BibTeX: a button in the links row opens a card holding the entry and a Copy button.
+    bib_html = ""
+    if bib:
+        bib_id = f"bib-{slug(p['title'])}"
+        links.append(
+            f'<button class="paper-cite" type="button" popovertarget="{bib_id}" '
+            f'aria-label="BibTeX citation for {title}">BibTeX</button>'
+        )
+        bib_html = (
+            f'<div class="bib" id="{bib_id}" popover aria-label="BibTeX citation for {title}">'
+            '<p class="bib-label">BibTeX</p>'
+            f'<p class="bib-title">{title}</p>'
+            f'<pre class="bib-entry">{esc(bib)}</pre>'
+            '<p class="bib-buttons">'
+            '<button class="bib-copy" type="button" hidden>Copy to clipboard</button>'
+            f'<button class="bib-close" type="button" popovertarget="{bib_id}" popovertargetaction="hide">Close</button>'
+            '<span class="bib-hint">Or click the text to select it all.</span>'
+            '</p></div>'
+        )
+
     links_html = f'<p class="paper-links">{"".join(links)}</p>' if links else ""
 
     abstract_html = ""
@@ -112,13 +180,15 @@ def render_paper(p: dict) -> str:
           <h3 class="paper-title">{title_html}</h3>
           {authors_html}
           {venue_html}
-          <div class="paper-actions">{links_html}{abstract_html}</div>
+          <div class="paper-actions">{links_html}{abstract_html}{bib_html}</div>
         </div>
       </article>"""
 
 
-def render_papers(papers: list[dict], section: str) -> str:
-    return "".join(render_paper(p) for p in papers if p.get("section") == section)
+def render_papers(papers: list[dict], section: str, person: dict, overrides: dict) -> str:
+    return "".join(
+        render_paper(p, bibtex(p, person, overrides)) for p in papers if p.get("section") == section
+    )
 
 
 # ---------------------------------------------------------- personal links
@@ -143,6 +213,28 @@ EMAIL_JS = """<script>
     var addr = el.dataset.u + '@' + el.dataset.d;
     el.href = 'mailto:' + addr;
     if (el.hasAttribute('data-show')) { el.textContent = addr; }
+  });
+
+  // BibTeX cards: show the Copy button and make it copy the entry.
+  document.querySelectorAll('.bib').forEach(function (card) {
+    var btn = card.querySelector('.bib-copy'), entry = card.querySelector('.bib-entry');
+    var label = btn.textContent;
+    function selectAll() {
+      var range = document.createRange(); range.selectNodeContents(entry);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+    }
+    function say(text) {
+      btn.textContent = text;
+      setTimeout(function () { btn.textContent = label; }, 2200);
+    }
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(entry.textContent).then(
+          function () { say('Copied'); },
+          function () { selectAll(); say('Selected: press Ctrl+C'); });
+      } else { selectAll(); say('Selected: press Ctrl+C'); }
+    });
   });
 </script>"""
 
@@ -197,8 +289,8 @@ def build() -> None:
         "email_shown": email_link(person),
         "email_button": email_link(person, label="Email"),
         "email_js": EMAIL_JS,
-        "working_papers": render_papers(papers, "working"),
-        "published_papers": render_papers(papers, "published"),
+        "working_papers": render_papers(papers, "working", person, data.get("bib_names", {})),
+        "published_papers": render_papers(papers, "published", person, data.get("bib_names", {})),
         "working_title": SECTION_TITLES["working"],
         "published_title": SECTION_TITLES["published"],
         "personal_list": render_personal(personal),

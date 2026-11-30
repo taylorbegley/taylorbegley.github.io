@@ -31,7 +31,15 @@ email_domain = "uky.edu"
 scholar_url = "https://scholar.google.com/citations?hl=en&user=CotmtvkAAAAJ"
 cv_file     = "BegleyCV.pdf"
 
+# Names for the BibTeX entries each paper offers. Coauthors are turned into
+# "Last, First" automatically; list here only the ones a journal printed differently.
+bib_name = "Begley, Taylor A."
+
 interests = "Financial intermediation and regulation, nonbank lenders, mortgage and household credit, corporate finance, labor markets."
+
+[bib_names]
+"Umit Gurun" = "Gurun, Umit G."
+"KC Zheng"   = "Zheng, Kuncheng"
 
 # ------------------------------------------------------------
 #  Papers

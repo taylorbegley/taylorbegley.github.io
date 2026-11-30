@@ -53,11 +53,13 @@ def main() -> int:
 
         missing_text = [t for t in must_text if tidy(t) not in text]
         missing_href = [h for h in must_href if h not in hrefs]
-        leftovers = re.findall(r"\{\{[^}]*\}\}", raw)
+        # a leftover template placeholder looks like {{name}}; BibTeX's {{Title}} braces are not one
+        leftovers = re.findall(r"\{\{\s*[a-z_0-9]+\s*\}\}", raw)
         cv_ok = any(h.endswith(person["cv_file"]) for h in hrefs)
         email_ok = f'data-u="{person["email_user"]}"' in raw
+        bib_ok = raw.count('class="bib-entry"') == len(papers)   # one BibTeX entry per paper
 
-        status = "OK" if not (missing_text or missing_href or leftovers) and cv_ok and email_ok else "PROBLEM"
+        status = "OK" if not (missing_text or missing_href or leftovers) and cv_ok and email_ok and bib_ok else "PROBLEM"
         print(f"design {design.name}: {status}  ({len(pages)} page(s), {len(must_text)} text items, {len(must_href)} links checked)")
         for t in missing_text:
             print(f"   missing text: {t[:70]}")
@@ -69,6 +71,8 @@ def main() -> int:
             print("   no CV link found")
         if not email_ok:
             print("   no email link found")
+        if not bib_ok:
+            print("   BibTeX entries do not match the number of papers")
         problems += status != "OK"
 
     if "--links" in sys.argv:

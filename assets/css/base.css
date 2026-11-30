@@ -47,7 +47,40 @@ a:hover { color: var(--blue-deep); }
 /* ---------- Paper entries: shared mechanics ---------- */
 .paper-year { display: none; }
 .paper-actions::after { content: ""; display: block; clear: both; }
-.paper-links { float: left; display: flex; gap: 1.1em; margin-right: 1.1em; }
+.paper-links { float: left; display: flex; align-items: baseline; gap: 1.1em; margin-right: 1.1em; }
+
+/* BibTeX: a quiet button in the links row opens a card with the entry to copy.
+   The card uses the browser's built-in "popover", so it opens, closes on Esc or
+   a click outside, and stays keyboard-friendly without any script. */
+.paper-cite { padding: 0; border: 0; background: none; font: inherit; color: var(--muted); cursor: pointer; }
+.paper-cite:hover { color: var(--blue); }
+.bib {
+  display: none;
+  width: min(43rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); overflow: auto;
+  margin: auto; padding: 1.4rem 1.5rem 1.25rem;
+  border: 1px solid var(--rule); border-radius: 10px; background: #fff; color: var(--ink);
+  box-shadow: 0 18px 50px rgba(20, 30, 60, 0.28);
+  font-family: var(--sans); font-size: 0.9375rem; line-height: 1.5; font-weight: 400;
+}
+.bib:popover-open { display: block; }
+.bib::backdrop { background: rgba(20, 24, 36, 0.38); }
+.bib-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--blue); }
+.bib-title { margin-top: 0.3rem; font-weight: 600; }
+.bib-entry {
+  margin: 0.9rem 0 1rem; padding: 0.9rem 1rem; border-radius: 6px; background: #F3F5F9;
+  font: 0.8125rem/1.6 ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+  white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2;
+  -webkit-user-select: all; user-select: all; cursor: text;
+}
+.bib-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.bib-buttons button {
+  padding: 0.5rem 1.05rem; border-radius: 6px; border: 1.5px solid var(--blue);
+  font: inherit; font-size: 0.875rem; font-weight: 600; color: var(--blue); background: #fff; cursor: pointer;
+}
+.bib-buttons button:hover { background: var(--wash); }
+.bib-buttons .bib-copy { min-width: 10.5rem; color: #fff; background: var(--blue); }
+.bib-buttons .bib-copy:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
+.bib-hint { font-size: 0.8125rem; color: var(--muted); }
 
 /* small "opens elsewhere" arrow drawn as an icon so it looks the same everywhere */
 .paper-link::after {
