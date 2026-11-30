@@ -14,6 +14,7 @@ The source for Taylor Begley's academic website, live at
 | `docs/` | The finished site, exactly as it will be served. Rebuilt every time `build.py` runs; never edit by hand. |
 | `tools/` | Helpers: `serve.py` (preview), `check_site.py` (content and link check), `prep_headshot.py` (photo sizes). |
 | `local.toml` | Private pointers to the CV and headshot in Dropbox. Never uploaded. |
+| `CLAUDE.md` | Instructions Claude reads at the start of every session here: how changes get made and published. |
 
 ## Everyday tasks
 
