@@ -1,0 +1,111 @@
+/* ============================================================
+   Design A — "Scholar", refined to Taylor's choices
+   One page, one centered column, on warm white.
+   Newsreader (serif) for the name and titles, Inter (sans-serif)
+   for everything else. A slim Wildcat Blue menu bar on top;
+   below it, blue appears only in links and small labels.
+   ============================================================ */
+
+:root { --rule: #E2DFD5; }          /* hairlines, tuned for the warm background */
+
+html { background: var(--paper); }
+body {
+  font-family: var(--sans);
+  font-size: 1.0625rem;      /* 17px */
+  line-height: 1.62;
+  background: var(--paper);
+}
+
+.wrap { max-width: 47rem; margin: 0 auto; padding: 0 1.5rem; }
+
+/* ---------- Blue menu bar ---------- */
+.topbar { position: sticky; top: 0; z-index: 10; background: var(--blue); }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 3.5rem; }
+.brand { font-family: var(--display); font-size: 1.25rem; font-weight: 600; letter-spacing: -0.005em; color: #fff; text-decoration: none; }
+.brand:hover { color: var(--sky); }
+.topbar nav { display: flex; gap: 1.75rem; }
+.topbar nav a { font-size: 0.875rem; font-weight: 500; letter-spacing: 0.01em; color: rgba(255, 255, 255, 0.86); text-decoration: none; }
+.topbar nav a:hover { color: #fff; }
+.topbar :focus-visible { outline-color: #fff; }
+
+/* ---------- Introduction: name on the left, tall photo on the right ---------- */
+.intro {
+  display: grid; grid-template-columns: 1fr 220px; gap: 2.5rem; align-items: center;
+  padding: 3rem 0 2.25rem;
+}
+.portrait { order: 2; width: 220px; height: 275px; border-radius: 6px; object-fit: cover; }
+.intro h1 { font-family: var(--display); font-size: 3.25rem; line-height: 1.04; font-weight: 500; letter-spacing: -0.022em; }
+.titles { margin-top: 0.75rem; font-size: 1.0625rem; line-height: 1.45; font-weight: 500; text-wrap: balance; }
+.affil { margin-top: 0.35rem; color: var(--muted); font-size: 0.96875rem; line-height: 1.45; }
+.contact { margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; font-size: 0.9375rem; font-weight: 500; }
+
+/* ---------- Small blue labels ---------- */
+.label {
+  font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.13em; text-transform: uppercase; color: var(--blue);
+  margin-bottom: 0.6rem;
+}
+
+.interests { padding: 1.75rem 0 0.5rem; border-top: 1px solid var(--rule); }
+.interests p { font-family: var(--display); font-size: 1.375rem; line-height: 1.42; }
+
+/* ---------- Sections and papers ---------- */
+section[id] { scroll-margin-top: 4.5rem; }
+
+.section-title {
+  margin-top: 2.75rem; padding-bottom: 0.55rem;
+  font-family: var(--display); font-size: 1.875rem; line-height: 1.2; font-weight: 500; letter-spacing: -0.016em;
+  border-bottom: 2px solid var(--ink);
+}
+
+.paper { padding: 1.15rem 0; border-bottom: 1px solid var(--rule); }
+.paper:last-child { border-bottom: 0; padding-bottom: 0; }
+.paper-title { font-family: var(--display); font-size: 1.25rem; line-height: 1.24; font-weight: 500; letter-spacing: -0.012em; }
+.paper-title a { color: var(--ink); text-decoration: none; }
+.paper-title a:hover { color: var(--blue); }
+.paper-authors { margin-top: 0.15rem; color: var(--muted); font-size: 0.96875rem; }
+.paper-venue { margin-top: 0.15rem; color: var(--muted); font-size: 0.96875rem; }
+.paper-venue cite { font-style: normal; font-weight: 650; color: var(--ink); }
+
+/* notes: a working paper's status in bold, like a journal name; "Editor's Choice" in italics after the page numbers */
+.tag-status { font-weight: 650; color: var(--ink); }
+.tag-note { font-style: italic; color: var(--ink); }
+.tag-note:not(:first-child)::before { content: "·"; margin: 0 0.45em 0 0.3em; font-style: normal; color: var(--muted); }
+
+.paper-actions { margin-top: 0.45rem; font-size: 0.875rem; font-weight: 500; }
+.abstract summary { color: var(--muted); }
+.abstract summary:hover { color: var(--blue); }
+.abstract > p {
+  margin-top: 0.85rem; padding: 0.1rem 0 0.1rem 1.1rem; border-left: 2px solid var(--sky);
+  font-size: 0.96875rem; font-weight: 400; line-height: 1.66; color: #2b2d33;
+}
+
+/* ---------- Personal links: present, but quiet ---------- */
+.personal { margin-top: 3rem; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
+.personal-row { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: 0.22rem 0; font-size: 0.96875rem; }
+.personal-row dt { color: var(--muted); }
+
+/* ---------- Footer ---------- */
+.footer { margin-top: 4rem; padding: 2rem 0 3rem; border-top: 1px solid var(--rule); font-size: 0.8125rem; line-height: 1.7; color: var(--muted); }
+.footer a { color: inherit; }
+.footer a:hover { color: var(--blue); }
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  .wrap { padding: 0 1.25rem; }
+  .topbar nav { gap: 1.15rem; }
+  .intro { grid-template-columns: 1fr; gap: 1.5rem; padding: 2.25rem 0 2rem; }
+  .portrait { order: 0; width: 144px; height: 180px; }
+  .intro h1 { font-size: 2.625rem; }
+  .titles { font-size: 0.9375rem; }      /* lets each title fit on one line on most phones */
+  .interests p { font-size: 1.1875rem; }
+  .section-title { margin-top: 2.5rem; font-size: 1.625rem; }
+  .personal-row { grid-template-columns: 1fr; gap: 0; padding: 0.4rem 0; }
+  .personal-row dt { font-size: 0.875rem; }
+}
+
+@media print {
+  .topbar { display: none; }
+  body { font-size: 11pt; }
+  .abstract > p { display: block; }
+}

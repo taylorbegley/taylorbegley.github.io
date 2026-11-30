@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{site_title}}</title>
+  <meta name="description" content="{{site_description}}">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="{{asset}}/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{asset}}/css/base.css?v={{build_id}}">
+  <link rel="stylesheet" href="style.css?v={{build_id}}">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">{{name}}</a>
+      <nav aria-label="Sections">
+        <a href="#research">Research</a>
+        <a href="{{cv_url}}">CV</a>
+        <a href="#personal">Personal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <section class="intro">
+      <img class="portrait" src="{{asset}}/img/headshot-portrait-400.jpg"
+           srcset="{{asset}}/img/headshot-portrait-400.jpg 400w, {{asset}}/img/headshot-portrait-800.jpg 800w"
+           sizes="(max-width: 640px) 144px, 220px" width="220" height="275" alt="Portrait of {{name}}">
+      <div class="intro-text">
+        <h1>{{name}}</h1>
+        <p class="titles">{{titles_lines}}</p>
+        <p class="affil">{{college}}<br>{{institution}}</p>
+        <p class="contact">
+          <a href="{{cv_url}}">Curriculum Vitae</a>
+          <a href="{{scholar_url}}">Google Scholar</a>
+          {{email_shown}}
+        </p>
+      </div>
+    </section>
+
+    <section class="interests" aria-labelledby="interests-h">
+      <h2 class="label" id="interests-h">Research Interests</h2>
+      <p>{{interests}}</p>
+    </section>
+
+    <section id="research" aria-labelledby="working-h">
+      <h2 class="section-title" id="working-h">{{working_title}}</h2>
+      {{working_papers}}
+    </section>
+
+    <section aria-labelledby="published-h">
+      <h2 class="section-title" id="published-h">{{published_title}}</h2>
+      {{published_papers}}
+    </section>
+
+    <section class="personal" id="personal" aria-labelledby="personal-h">
+      <h2 class="label" id="personal-h">Personal Links</h2>
+      {{personal_list}}
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>© {{year}} {{name}} · <a href="{{profile_url}}">{{college}}, {{institution}}</a></p>
+      <p>This is a personal website, not an official University of Kentucky page. Last updated {{updated}}.</p>
+    </div>
+  </footer>
+
+  {{email_js}}
+</body>
+</html>

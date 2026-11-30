@@ -1,0 +1,271 @@
+# ============================================================
+#  taylorbegley.com — all of the site's words and links
+# ============================================================
+#  This is the only file you need to edit to change content.
+#  After editing, run:   python build.py
+#
+#  To add a paper: copy one [[papers]] block, paste it where
+#  you want it to appear (order here = order on the site),
+#  and change the details.
+# ============================================================
+
+[site]
+url         = "https://www.taylorbegley.com"
+title       = "Taylor Begley | Finance, University of Kentucky"
+description = "Taylor Begley is the Ashland Oil Associate Professor of Finance at the University of Kentucky. Research on financial intermediation and regulation, nonbank lenders, mortgage and household credit, corporate finance, and labor markets."
+
+[person]
+name        = "Taylor Begley"
+titles      = [
+  "Ashland Oil Associate Professor of Finance",
+  "Gatton College Artificial Intelligence Fellow",
+]
+institution = "University of Kentucky"
+college     = "Gatton College of Business and Economics"
+profile_url = "https://gatton.uky.edu/people/taylor-begley"
+
+# The email is split in two so spam robots have a harder time harvesting it.
+email_user   = "begley"
+email_domain = "uky.edu"
+
+scholar_url = "https://scholar.google.com/citations?hl=en&user=CotmtvkAAAAJ"
+cv_file     = "BegleyCV.pdf"
+
+interests = "Financial intermediation and regulation, nonbank lenders, mortgage and household credit, corporate finance, labor markets."
+
+# ------------------------------------------------------------
+#  Papers
+#  section : "working" or "published"
+#  status  : optional line shown in bold, e.g. "Revise and resubmit at Review of Financial Studies"
+#  journal / details : shown for published papers
+#  note    : optional highlight shown in italics, e.g. "Editor's Choice Lead Article"
+#  url     : where the title links (journal DOI, or SSRN for working papers)
+#  ssrn    : optional link to the SSRN version
+# ------------------------------------------------------------
+
+# ---------- Working papers ----------
+
+[[papers]]
+section   = "working"
+title     = "Shadows on Main Street: Local Financial Architecture and Asset Reallocation"
+coauthors = ["Amiyatosh Purnanandam", "Virginia Traweek"]
+year      = "2026"
+status    = "Revise and resubmit at Review of Financial Studies"
+url       = "https://ssrn.com/abstract=4639955"
+ssrn      = "https://ssrn.com/abstract=4639955"
+abstract  = '''
+We construct a novel panel of local financial architecture from Yellow Pages in Indiana, Michigan, and Ohio,
+covering 171 counties and over 17,000 branches from 1920 to 2000. Finance companies (shadow banks) were
+widespread, persistent, and co-moved positively with banks. Exploiting global corn-price changes as an
+exogenous shock, we show that corn-producing counties with more shadow banks experience greater farm
+consolidation, higher physical capital per farm, and larger land-value gains when prices rise. Broadly, we
+show that measuring financial development through banks alone can significantly distort empirical estimates
+across a wide range of banking studies.
+'''
+
+[[papers]]
+section   = "working"
+title     = "Risk in the Shadows: Leverage and Liquidity in Nonbanks"
+coauthors = ["Kandarp Srinivasan"]
+year      = "2026"
+url       = "https://ssrn.com/abstract=4388813"
+ssrn      = "https://ssrn.com/abstract=4388813"
+abstract  = '''
+We study how collateralized funding shapes leverage and liquidity in nonbank mortgage companies (NMCs).
+Using 2011–2021 data, we show that NMCs combine unusually volatile revenues and assets with high leverage yet
+low formal failure rates. NMC originator debt contracts sharply when revenue falls, and this adjustment is
+much stronger than among originate-to-distribute banks operating in the same Agency market but funded
+primarily with deposits. We construct a firm-level Pledgeability Index that maps balance-sheet assets into
+borrowing capacity. More pledgeable balance sheets support higher leverage and are associated with weaker
+leverage-ratio sensitivity to revenue shocks. We find similar stabilization patterns for both Agency and
+non-Agency pledgeability. On the servicing side, delinquency shocks create pledgeable advance receivables,
+and servicers finance these receivables largely through debt rather than broad unrestricted-cash drawdowns.
+The results show that NMC fragility is difficult to assess from static leverage and liquidity ratios alone
+because borrowing capacity moves with pledgeable mortgage-related collateral.
+'''
+
+# ---------- Published and forthcoming papers ----------
+
+[[papers]]
+section   = "published"
+title     = "Directing the Labor Market: Shared Directors and Employee Flows"
+coauthors = ["Peter Haslag", "Daniel Weagley"]
+journal   = "Review of Financial Studies"
+year      = "Forthcoming"
+url       = "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4530518"
+ssrn      = "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4530518"
+abstract  = '''
+Using resume data on over 20 million U.S. workers, we find that the flow of employees between a pair of firms
+sharply drops by about 20% during periods in which the firms share a board director. This relationship is
+stronger in settings where firms have greater potential gains from limiting worker mobility and is most
+pronounced for higher-skilled employees. Moreover, we find more connected firms have lower rates of internal
+promotion and no improvements in employee satisfaction. The evidence is consistent with shared directors
+serving as a mechanism for labor-market coordination.
+'''
+
+[[papers]]
+section   = "published"
+title     = "Disaster Lending: “Fair” Prices but “Unfair” Access"
+coauthors = ["Umit Gurun", "Amiyatosh Purnanandam", "Daniel Weagley"]
+journal   = "Management Science"
+year      = "2024"
+details   = "70(12): 8484–8505"
+url       = "https://doi.org/10.1287/mnsc.2021.03199"
+ssrn      = "https://ssrn.com/abstract=3145298"
+abstract  = '''
+We find the Small Business Administration’s disaster-relief home loan program denies significantly more loans
+in areas with larger shares of minorities, subprime borrowers, and higher income inequality. We find that
+risk-insensitive loan pricing, a feature present in many regulated and government-run lending programs, is an
+important driver of these disparities in access to credit. The differences in denial rates are
+disproportionately high compared with private-market lending and government-insured risk-sensitive loan
+pricing programs. Thus, despite ensuring “fair” prices, the use of risk-insensitive pricing may lead to
+“unfair” access to credit.
+'''
+
+[[papers]]
+section   = "published"
+title     = "Long-Run Labor Costs of Housing Booms and Busts"
+coauthors = ["Peter Haslag", "Daniel Weagley"]
+journal   = "Journal of Financial and Quantitative Analysis"
+year      = "2024"
+details   = "59(8): 3871–3899"
+url       = "https://doi.org/10.1017/S0022109023001060"
+ssrn      = "https://ssrn.com/abstract=3577828"
+abstract  = '''
+We show large flows of workers into the real estate agent (REA) occupation during the early 2000s from
+virtually all parts of the skill, wage, and education spectrums. We find those entering REA in Metropolitan
+Statistical Areas (MSAs) with house price bubbles end up in occupations paying significantly less in the
+long-run as compared to similar REA entrants in non-bubble areas. Even in 2017, when house prices and
+employment return to their pre-crisis levels, REA entrants in Bubble MSAs are in occupations earning about 6%
+less. These results point to lasting effects of labor allocation decisions in response to distorted price
+signals.
+'''
+
+[[papers]]
+section   = "published"
+title     = "Firm Finances and the Spread of COVID-19: Evidence from Nursing Homes"
+coauthors = ["Daniel Weagley"]
+journal   = "Review of Corporate Finance Studies"
+year      = "2023"
+details   = "12(1): 1–35"
+note      = "Editor’s Choice Lead Article"
+url       = "https://doi.org/10.1093/rcfs/cfac041"
+ssrn      = "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3659480"
+abstract  = '''
+We find that firms' financial resources play an important role in mitigating the spread of COVID-19. We study
+nursing homes — whose residents account for over one-third of all U.S. COVID-19 deaths — at a time when
+investment in risk mitigation was costly and critical. Facilities with less liquidity and those experiencing
+more severe cash flow shocks had more cases of COVID-19. The importance of cash flow is further supported by
+tests exploiting state-level variation in Medicaid reimbursement expansion. Evidence on personal protective
+equipment supplies suggests a lack of financial resources leads to lower investment in risk mitigation.
+'''
+
+[[papers]]
+section   = "published"
+title     = "Small Bank Lending in the Era of Fintech and Shadow Banks: A Sideshow?"
+coauthors = ["Kandarp Srinivasan"]
+journal   = "Review of Financial Studies"
+year      = "2022"
+details   = "35(11): 4948–4984"
+url       = "https://doi.org/10.1093/rfs/hhac038"
+ssrn      = "https://ssrn.com/abstract=3317672"
+abstract  = '''
+Amid the emerging dominance of nonbanks, small banks use key financing advantages to persist in the mortgage
+market. We provide evidence of the heterogeneous impact of two shocks to the supply of mortgage credit:
+postcrisis regulatory burden and GSE financing cost changes. Small banks exploit regulation disproportionately
+affecting the largest four banks (Big4) and their ability to lend on balance sheet to strongly substitute for
+the retreating Big4. The erasure of guarantee fee (g-fee) discounts for large lenders facilitates small bank
+growth in GSE lending. Small banks also grow balance sheet loans in areas more exposed to g-fee hikes.
+'''
+
+[[papers]]
+section   = "published"
+title     = "Color and Credit: Race, Regulation, and the Quality of Financial Services"
+coauthors = ["Amiyatosh Purnanandam"]
+journal   = "Journal of Financial Economics"
+year      = "2021"
+details   = "141(1): 48–65"
+url       = "https://doi.org/10.1016/j.jfineco.2021.03.001"
+ssrn      = "https://ssrn.com/abstract=2939923"
+abstract  = '''
+The incidence of mis-selling, fraud, and poor customer service by retail banks is significantly higher in
+areas with higher proportions of poor and minority borrowers and in areas where government regulation
+promotes an increased quantity of lending. Specifically, low-to-moderate-income (LMI) areas targeted by the
+Community Reinvestment Act have significantly worse outcomes, and this effect is larger for LMI areas with a
+high-minority population share. The results highlight an unintended adverse consequence of such
+quantity-focused regulations on the quality of credit to lower-income and minority customers.
+'''
+
+[[papers]]
+section   = "published"
+title     = "The Strategic Underreporting of Bank Risk"
+coauthors = ["Amiyatosh Purnanandam", "KC Zheng"]
+journal   = "Review of Financial Studies"
+year      = "2017"
+details   = "30(10): 3376–3415"
+url       = "https://doi.org/10.1093/rfs/hhx036"
+ssrn      = "https://ssrn.com/abstract=2532623"
+abstract  = '''
+We show that banks significantly under-report the risk in their trading book when they have lower equity
+capital. Specifically, a decrease in a bank's equity capital results in substantially more violations of its
+self-reported risk levels in the following quarter. The under-reporting is especially high during the
+critical periods of high systemic risk and for banks with larger trading operations. We exploit a
+discontinuity in the expected benefit of under-reporting present in Basel regulations to provide further
+support for a causal link between capital-saving incentives and under-reporting. Overall, we show that banks'
+self-reported risk measures become least informative precisely when they matter the most.
+'''
+
+[[papers]]
+section   = "published"
+title     = "Design of Financial Securities: Empirical Evidence from Private-Label RMBS Deals"
+coauthors = ["Amiyatosh Purnanandam"]
+journal   = "Review of Financial Studies"
+year      = "2017"
+details   = "30(1): 120–161"
+url       = "https://doi.org/10.1093/rfs/hhw056"
+ssrn      = "https://ssrn.com/abstract=2022380"
+abstract  = '''
+We study the key drivers of security design in the residential mortgage-backed security (RMBS) market during
+the run-up to the subprime mortgage crisis. We show that deals with a higher level of equity tranche have a
+significantly lower delinquency rate conditional on observable loan characteristics. The effect is
+concentrated within pools with a higher likelihood of asymmetric information between deal sponsors and
+potential buyers of the securities. Further, securities sold from high-equity-tranche deals command higher
+prices conditional on their credit ratings. Overall, our results
+show that the goal of security design in this market was not only to exploit regulatory arbitrage, but also
+to mitigate information frictions that were pervasive in this market.
+'''
+
+# ------------------------------------------------------------
+#  Personal links (shown in this order)
+# ------------------------------------------------------------
+
+[[personal]]
+place = "Lexington, KY"
+links = [
+  { name = "Ashland Avenue Baptist Church", url = "https://www.ashlandlex.org/" },
+]
+
+[[personal]]
+place = "St. Louis, MO"
+links = [
+  { name = "Covenant Presbyterian Church", url = "https://cpcstl.org/" },
+  { name = "The Carver Project", url = "https://carverstl.org/" },
+]
+
+[[personal]]
+place = "London, UK"
+links = [
+  { name = "Metropolitan Tabernacle", url = "https://metropolitantabernacle.org/" },
+]
+
+[[personal]]
+place = "Ann Arbor, MI"
+links = [
+  { name = "Fellowship Bible Church", url = "https://www.fbcaa.org/" },
+]
+
+[[personal]]
+place = "Danville, KY"
+links = [
+  { name = "Calvary Baptist Church", url = "https://www.calvarydanville.com/" },
+]

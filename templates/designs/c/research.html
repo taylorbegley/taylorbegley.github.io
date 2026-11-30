@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research | {{name}}</title>
+  <meta name="description" content="Working papers and publications by {{name}}, {{title_primary}}, {{institution}}.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="{{asset}}/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{asset}}/css/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-research">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="shell head-inner">
+      <a class="wordmark" href="index.html">{{name}}</a>
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="research.html" aria-current="page">Research</a>
+        <a href="{{cv_url}}">CV</a>
+        <a href="personal.html">Personal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell inner">
+    <div class="page-head">
+      <h1>Research</h1>
+      <p class="page-lede">{{interests}}</p>
+    </div>
+
+    <section aria-labelledby="working-h">
+      <h2 class="label" id="working-h"><span>01</span>{{working_title}}</h2>
+      {{working_papers}}
+    </section>
+
+    <section aria-labelledby="published-h">
+      <h2 class="label" id="published-h"><span>02</span>{{published_title}}</h2>
+      {{published_papers}}
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="shell foot-inner">
+      <p>© {{year}} {{name}} · <a href="{{profile_url}}">{{college}}, {{institution}}</a></p>
+      <p>Personal website, not an official University of Kentucky page. Last updated {{updated}}.</p>
+    </div>
+  </footer>
+
+  {{email_js}}
+</body>
+</html>

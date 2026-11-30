@@ -1,0 +1,14 @@
+# Private, machine-specific settings (Dropbox paths)
+local.toml
+
+# Python and editor clutter
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Claude's local preview settings
+.claude/
+
+# Generated pages (rebuilt by build.py; includes a copy of the CV)
+mockups/

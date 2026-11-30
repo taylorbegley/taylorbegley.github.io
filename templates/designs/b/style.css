@@ -1,0 +1,136 @@
+/* ============================================================
+   Design B — "Sidebar"
+   A fixed Wildcat Blue panel holds the photo, name, links,
+   and menu. Papers scroll beside it in a clean sans-serif.
+   ============================================================ */
+
+:root { --panel-w: 23rem; }
+
+body { font-family: var(--sans); font-size: 1.03125rem; line-height: 1.65; }
+
+/* ---------- The blue panel ---------- */
+.panel {
+  position: fixed; inset: 0 auto 0 0; width: var(--panel-w);
+  display: flex; flex-direction: column;
+  padding: 2.75rem 2.25rem 1.75rem;
+  overflow-y: auto; scrollbar-width: none;
+  color: #fff;
+  background: linear-gradient(170deg, #0033A0 0%, #002D8F 55%, #00246F 100%);
+}
+
+.portrait { width: 152px; height: 152px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.92); }
+.panel h1 { margin-top: 1.6rem; font-size: 1.875rem; line-height: 1.12; font-weight: 650; letter-spacing: -0.022em; }
+.panel::-webkit-scrollbar { display: none; }
+.role { margin-top: 0.8rem; font-size: 0.90625rem; line-height: 1.5; color: rgba(255, 255, 255, 0.95); text-wrap: balance; }
+.affil { margin-top: 0.55rem; font-size: 0.84375rem; line-height: 1.5; color: var(--sky); text-wrap: balance; }
+
+.buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.buttons a {
+  display: inline-block; padding: 0.42rem 0.95rem; border-radius: 999px;
+  font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.01em; text-decoration: none;
+  color: #fff; border: 1px solid rgba(255, 255, 255, 0.45);
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.buttons a:hover { background: rgba(255, 255, 255, 0.14); border-color: #fff; color: #fff; }
+.buttons a.btn-solid { background: #fff; border-color: #fff; color: var(--blue); }
+.buttons a.btn-solid:hover { background: var(--wash); color: var(--blue-deep); }
+.panel :focus-visible { outline-color: #fff; }
+
+.panel-nav { display: flex; flex-direction: column; margin-top: 2.1rem; }
+.panel-nav a {
+  padding: 0.5rem 0 0.5rem 1rem; border-left: 2px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.9375rem; font-weight: 500; text-decoration: none; color: rgba(255, 255, 255, 0.78);
+  transition: color 0.15s, border-color 0.15s;
+}
+.panel-nav a:hover { color: #fff; }
+.panel-nav a.is-current { color: #fff; border-left-color: #fff; font-weight: 600; }
+
+.panel-foot { margin-top: auto; padding-top: 2rem; font-size: 0.75rem; line-height: 1.6; color: var(--sky); }
+
+/* ---------- Main column ---------- */
+main { margin-left: var(--panel-w); }
+.content { max-width: 49rem; padding: 4rem 4rem 3rem; }
+
+section { scroll-margin-top: 2rem; }
+section + section { margin-top: 3.75rem; }
+
+.label {
+  display: flex; align-items: center; gap: 0.9rem;
+  font-size: 0.78125rem; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue);
+}
+.label::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+
+.interests-text { margin-top: 1.1rem; font-size: 1.25rem; line-height: 1.55; letter-spacing: -0.008em; color: #24262b; }
+
+.paper { padding: 1.6rem 0; border-bottom: 1px solid var(--rule); }
+.paper:last-of-type { border-bottom: 0; padding-bottom: 0; }
+.paper-title { font-size: 1.1875rem; line-height: 1.35; font-weight: 650; letter-spacing: -0.014em; }
+.paper-title a { color: #111318; text-decoration: none; }
+.paper-title a:hover { color: var(--blue); }
+.paper-authors { margin-top: 0.35rem; font-size: 0.9375rem; color: var(--muted); }
+.paper-venue { margin-top: 0.1rem; font-size: 0.9375rem; color: #2b2d33; }
+
+.tag {
+  display: inline-block; vertical-align: 0.06em;
+  font-size: 0.71875rem; font-weight: 650; letter-spacing: 0.03em;
+  padding: 0.2em 0.7em; border-radius: 999px; color: var(--blue-deep); background: var(--wash);
+}
+cite + .tag, .paper-details + .tag { margin-left: 0.4em; }
+
+/* action row: small outlined pills */
+.paper-actions { margin-top: 0.85rem; font-size: 0.8125rem; font-weight: 600; }
+.paper-links { gap: 0.5rem; margin-right: 0.5rem; }
+.paper-links a, .abstract summary {
+  padding: 0.3rem 0.8rem; border-radius: 999px; border: 1px solid #cdd5e3;
+  color: var(--blue); text-decoration: none; background: #fff;
+  transition: background 0.15s, border-color 0.15s;
+}
+.paper-links a:hover, .abstract summary:hover { background: var(--wash); border-color: var(--blue); }
+.abstract[open] summary { background: var(--wash); border-color: var(--blue); }
+.abstract > p {
+  margin-top: 1rem; padding: 1rem 1.25rem; border-radius: 10px; background: #f6f8fc;
+  font-size: 0.9375rem; font-weight: 400; line-height: 1.65; color: #2b2d33;
+}
+
+/* ---------- Personal links ---------- */
+.personal-list { margin-top: 1.1rem; }
+.personal-row { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--rule); font-size: 0.96875rem; }
+.personal-row:last-child { border-bottom: 0; }
+.personal-row dt { color: var(--muted); }
+
+.footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); font-size: 0.8125rem; color: var(--muted); }
+.footer a { color: inherit; }
+.footer a:hover { color: var(--blue); }
+
+/* ---------- Tablets and phones: the panel becomes a header ---------- */
+@media (max-width: 900px) {
+  .panel { position: static; width: auto; padding: 1.75rem 1.25rem 0; overflow: visible; }
+  .identity { display: grid; grid-template-columns: 84px 1fr; gap: 1.1rem; align-items: center; }
+  .portrait { width: 84px; height: 84px; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.92); }
+  .panel h1 { margin-top: 0; font-size: 1.5rem; }
+  .role { margin-top: 0.35rem; font-size: 0.84375rem; line-height: 1.4; }
+  .affil { display: none; }
+  .buttons { margin-top: 1.25rem; }
+  .panel-nav {
+    flex-direction: row; gap: 1.4rem; margin: 1.25rem -1.25rem 0; padding: 0 1.25rem;
+    overflow-x: auto; white-space: nowrap; border-top: 1px solid rgba(255, 255, 255, 0.18);
+    scrollbar-width: none;
+  }
+  .panel-nav::-webkit-scrollbar { display: none; }
+  .panel-nav a { padding: 0.8rem 0; border-left: 0; border-bottom: 2px solid transparent; font-size: 0.875rem; }
+  .panel-nav a.is-current { border-bottom-color: #fff; }
+  .panel-foot { display: none; }
+
+  main { margin-left: 0; }
+  .content { padding: 2.25rem 1.25rem 2.5rem; }
+  section + section { margin-top: 3rem; }
+  .interests-text { font-size: 1.125rem; }
+  .paper-title { font-size: 1.125rem; }
+  .personal-row { grid-template-columns: 1fr; gap: 0; }
+  .personal-row dt { font-size: 0.8125rem; }
+}
+
+@media print {
+  .panel { position: static; width: auto; color: #000; background: none; }
+  main { margin-left: 0; }
+}
