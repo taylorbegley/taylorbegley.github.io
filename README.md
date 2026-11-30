@@ -1,8 +1,7 @@
 # taylorbegley.com
 
-The source for Taylor Begley's academic website. A preview is hosted at
-<https://taylorbegley.github.io>; it has not yet replaced the site at
-<https://www.taylorbegley.com>.
+The source for Taylor Begley's academic website, live at
+<https://www.taylorbegley.com> and hosted by GitHub Pages from the `docs` folder.
 
 ## Where things are
 
@@ -49,7 +48,16 @@ python tools/check_site.py --links
 SSRN and journal sites answer `403` to automated checks; that is their robot
 blocking, not a broken link.
 
-## Before launch
+## Publishing a change
 
-`indexable = false` in `site.toml` asks search engines not to list the site.
-It is switched to `true` as the last step of launch.
+After `python build.py`, the change is only on this computer. Uploading it to
+GitHub (ask Claude to "publish the site") puts it online within a minute or two.
+
+## Settings worth knowing
+
+- `indexable` in `site.toml`: `true` lets search engines list the site.
+- `docs/CNAME` (written by the build) tells GitHub the site's address. The
+  domain's records live at Name.com: `www` points to `taylorbegley.github.io`,
+  and four `A` records point the bare domain at GitHub.
+- To go back to the old Google Site, change the `www` record's answer at
+  Name.com back to `ghs.googlehosted.com`.

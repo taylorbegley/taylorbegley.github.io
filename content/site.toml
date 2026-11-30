@@ -17,8 +17,8 @@ description = "Taylor Begley, Ashland Oil Associate Professor of Finance at the 
 # Shown in the footer as "Last updated ...". Change it when you have reviewed the content.
 updated     = "November 2026"
 
-# false = ask search engines not to list the site (for previews). Set to true at launch.
-indexable   = false
+# true = search engines may list the site. false asks them not to (useful for previews).
+indexable   = true
 
 [person]
 name        = "Taylor Begley"
