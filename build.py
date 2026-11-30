@@ -5,13 +5,16 @@ Usage (from the project folder):
     python build.py
 
 Reads the words and links in content/site.toml, fills in the page
-templates in templates/designs/, and writes finished pages into mockups/.
-Uses only Python's standard library, so there is nothing to install.
+templates in templates/, and writes the finished site into docs/ (the folder
+GitHub will serve). Uses only Python's standard library, so there is nothing
+to install.
 """
 from __future__ import annotations
 
 import datetime as _dt
+import hashlib
 import html
+import json
 import re
 import shutil
 import sys
@@ -23,7 +26,9 @@ CONTENT = ROOT / "content" / "site.toml"
 LOCAL = ROOT / "local.toml"
 TEMPLATES = ROOT / "templates"
 ASSETS = ROOT / "assets"
-OUT = ROOT / "mockups"
+OUT = ROOT / "docs"
+
+SHARE_IMAGE = "assets/img/headshot-square-600.jpg"   # shown when the site's link is shared
 
 SECTION_TITLES = {
     "working": "Working Papers",
@@ -132,7 +137,12 @@ def render_paper(p: dict, bib: str = "") -> str:
                 line += f', <span class="paper-details">{esc(p["details"])}</span>'
         venue_bits.append(line)
     if p.get("status"):
-        venue_bits.append(f'<span class="tag tag-status">{esc(p["status"])}</span>')
+        line = f'<span class="tag tag-status">{esc(p["status"])}</span>'
+        if not p.get("journal") and year:
+            line += f", {esc(year)}"
+        venue_bits.append(line)
+    elif not p.get("journal") and year:
+        venue_bits.append(f"Working paper, {esc(year)}")
     if p.get("note"):
         venue_bits.append(f'<span class="tag tag-note">{esc(p["note"])}</span>')
     venue_html = f'<p class="paper-venue">{" ".join(venue_bits)}</p>' if venue_bits else ""
@@ -264,84 +274,114 @@ def fill(template: str, context: dict[str, str], name: str) -> str:
     return re.sub(r"\{\{\s*([a-z_0-9]+)\s*\}\}", swap, template)
 
 
+def file_version(*paths: Path) -> str:
+    """A short fingerprint of some files. It changes only when they change, so a
+    visitor's browser keeps its saved copy until there is really something new."""
+    digest = hashlib.sha256()
+    for path in paths:
+        digest.update(path.read_bytes())
+    return digest.hexdigest()[:10]
+
+
+def person_record(site: dict, person: dict) -> str:
+    """A small machine-readable note that tells search engines who this page is about."""
+    record = {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": person["name"],
+        "alternateName": person.get("full_name", person["name"]),
+        "jobTitle": person["titles"],
+        "affiliation": {"@type": "CollegeOrUniversity", "name": person["institution"]},
+        "url": site["url"] + "/",
+        "image": f'{site["url"]}/{SHARE_IMAGE}',
+        "sameAs": [person["scholar_url"], person["profile_url"]],
+    }
+    text = json.dumps(record, ensure_ascii=False, indent=2).replace("</", "<\\/")
+    return f'<script type="application/ld+json">\n{text}\n</script>'
+
+
 def build() -> None:
     data = tomllib.loads(CONTENT.read_text(encoding="utf-8"))
     local = tomllib.loads(LOCAL.read_text(encoding="utf-8")) if LOCAL.exists() else {}
     site, person = data["site"], data["person"]
     papers, personal = data.get("papers", []), data.get("personal", [])
+    bib_names = data.get("bib_names", {})
 
-    today = _dt.date.today()
-    asset = "../assets"  # each design lives one folder below the shared assets
+    # The CV is part of the site. Stop here, before touching anything, if it cannot be found.
+    cv_source = Path(local.get("cv_source", ""))
+    if not cv_source.is_file():
+        sys.exit("CV not found. Set cv_source in local.toml to the CV's location, then run again.")
 
-    context = {
-        "site_title": esc(site["title"]),
-        "site_description": esc(site["description"]),
-        "name": esc(person["name"]),
-        "titles_lines": "<br>".join(esc(t) for t in person["titles"]),
-        "title_primary": esc(person["titles"][0]),
-        "title_secondary": esc(person["titles"][1]) if len(person["titles"]) > 1 else "",
-        "institution": esc(person["institution"]),
-        "college": esc(person["college"]),
-        "profile_url": esc(person["profile_url"]),
-        "interests": esc(tidy(person["interests"])),
-        "scholar_url": esc(person["scholar_url"]),
-        "cv_url": f'{asset}/files/{esc(person["cv_file"])}',
-        "email_shown": email_link(person),
-        "email_button": email_link(person, label="Email"),
-        "email_js": EMAIL_JS,
-        "working_papers": render_papers(papers, "working", person, data.get("bib_names", {})),
-        "published_papers": render_papers(papers, "published", person, data.get("bib_names", {})),
-        "working_title": SECTION_TITLES["working"],
-        "published_title": SECTION_TITLES["published"],
-        "personal_list": render_personal(personal),
-        "asset": asset,
-        "year": str(today.year),
-        "updated": today.strftime("%B %Y"),
-        "build_id": _dt.datetime.now().strftime("%m%d%H%M%S"),  # makes browsers fetch the newest copy
-    }
+    indexable = bool(site.get("indexable", False))
+
+    def context_for(root: str) -> dict[str, str]:
+        """Everything a template can ask for. root is "" for the home page and "/" for
+        the not-found page, which can be shown at any address and so needs full paths."""
+        return {
+            "site_title": esc(site["title"]),
+            "site_description": esc(site["description"]),
+            "name": esc(person["name"]),
+            "titles_lines": "<br>".join(esc(t) for t in person["titles"]),
+            "institution": esc(person["institution"]),
+            "college": esc(person["college"]),
+            "profile_url": esc(person["profile_url"]),
+            "interests": esc(tidy(person["interests"])),
+            "scholar_url": esc(person["scholar_url"]),
+            "cv_url": f'{root}files/{esc(person["cv_file"])}',
+            "email_shown": email_link(person),
+            "email_js": EMAIL_JS,
+            "working_papers": render_papers(papers, "working", person, bib_names),
+            "published_papers": render_papers(papers, "published", person, bib_names),
+            "working_title": SECTION_TITLES["working"],
+            "published_title": SECTION_TITLES["published"],
+            "personal_list": render_personal(personal),
+            "root": root,
+            "asset": f"{root}assets",
+            "year": str(_dt.date.today().year),
+            "updated": esc(site["updated"]),
+            "css_version": file_version(ASSETS / "css" / "site.css"),
+            "robots_meta": "" if indexable else '<meta name="robots" content="noindex">',
+            "canonical_url": esc(site["url"] + "/"),
+            "share_image": esc(f'{site["url"]}/{SHARE_IMAGE}'),
+            "person_record": person_record(site, person),
+        }
 
     # Start from a clean output folder.
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
 
-    # Shared assets: fonts, images, base stylesheet.
+    # Fonts, images, and the stylesheet.
     shutil.copytree(ASSETS, OUT / "assets")
 
-    # The CV: always copy the newest one from where it is kept.
-    files = OUT / "assets" / "files"
-    files.mkdir(parents=True, exist_ok=True)
-    cv_source = Path(local.get("cv_source", ""))
-    if cv_source.is_file():
-        shutil.copy2(cv_source, files / person["cv_file"])
-        print(f"CV copied from {cv_source}")
-    else:
-        print("WARNING: CV not found; set cv_source in local.toml")
+    # The CV: always the newest one from where it is kept.
+    (OUT / "files").mkdir()
+    shutil.copy2(cv_source, OUT / "files" / person["cv_file"])
+    print(f"CV copied from {cv_source}")
 
-    # Each folder in templates/designs is one design direction.
-    designs = sorted(d for d in (TEMPLATES / "designs").iterdir() if d.is_dir())
-    for design in designs:
-        target = OUT / design.name
-        target.mkdir()
-        for src in sorted(design.iterdir()):
-            if src.suffix == ".html":
-                page = fill(src.read_text(encoding="utf-8"), context, f"{design.name}/{src.name}")
-                (target / src.name).write_text(page, encoding="utf-8", newline="\n")
-            else:
-                shutil.copy2(src, target / src.name)
-        print(f"built design {design.name}")
+    # The pages.
+    for src in sorted(TEMPLATES.glob("*.html")):
+        root = "/" if src.name == "404.html" else ""
+        page = fill(src.read_text(encoding="utf-8"), context_for(root), src.name)
+        (OUT / src.name).write_text(page, encoding="utf-8", newline="\n")
+        print(f"built {src.name}")
 
-    # The side-by-side chooser page.
-    chooser = TEMPLATES / "chooser.html"
-    if chooser.exists():
-        (OUT / "index.html").write_text(
-            fill(chooser.read_text(encoding="utf-8"), context, "chooser.html"),
-            encoding="utf-8",
-            newline="\n",
-        )
-        print("built chooser page")
+    # Small files for search engines and for GitHub's hosting.
+    (OUT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f'  <url><loc>{esc(site["url"])}/</loc></url>\n'
+        "</urlset>\n",
+        encoding="utf-8", newline="\n",
+    )
+    (OUT / "robots.txt").write_text(
+        f'User-agent: *\nAllow: /\n\nSitemap: {site["url"]}/sitemap.xml\n', encoding="utf-8", newline="\n"
+    )
+    (OUT / ".nojekyll").write_text("", encoding="utf-8")   # tells GitHub to serve the files exactly as they are
 
-    print(f"Done. Output is in {OUT}")
+    if not indexable:
+        print("Note: search engines are asked NOT to list this site (indexable = false in site.toml).")
+    print(f"Done. The finished site is in {OUT}")
 
 
 if __name__ == "__main__":

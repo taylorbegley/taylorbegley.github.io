@@ -1,4 +1,4 @@
-"""Show the built pages on this computer only.
+"""Show the finished site on this computer only.
 
 Run from the project folder:   python tools/serve.py
 Then open http://localhost:4173 in a browser. Press Ctrl+C to stop.
@@ -24,7 +24,7 @@ class FreshHandler(http.server.SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    handler = functools.partial(FreshHandler, directory=str(ROOT / "mockups"))
+    handler = functools.partial(FreshHandler, directory=str(ROOT / "docs"))
     with http.server.ThreadingHTTPServer(("127.0.0.1", PORT), handler) as server:
         print(f"Showing the site at http://localhost:{PORT}  (Ctrl+C to stop)")
         server.serve_forever()

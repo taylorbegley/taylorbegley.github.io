@@ -12,10 +12,17 @@
 [site]
 url         = "https://www.taylorbegley.com"
 title       = "Taylor Begley | Finance, University of Kentucky"
-description = "Taylor Begley is the Ashland Oil Associate Professor of Finance at the University of Kentucky. Research on financial intermediation and regulation, nonbank lenders, mortgage and household credit, corporate finance, and labor markets."
+description = "Taylor Begley, Ashland Oil Associate Professor of Finance at the University of Kentucky. Research on financial intermediation, nonbank lenders, and household credit."
+
+# Shown in the footer as "Last updated ...". Change it when you have reviewed the content.
+updated     = "November 2026"
+
+# false = ask search engines not to list the site (for previews). Set to true at launch.
+indexable   = false
 
 [person]
 name        = "Taylor Begley"
+full_name   = "Taylor A. Begley"      # as printed on papers and the CV
 titles      = [
   "Ashland Oil Associate Professor of Finance",
   "Gatton College Artificial Intelligence Fellow",

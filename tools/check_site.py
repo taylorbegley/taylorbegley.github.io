@@ -2,7 +2,7 @@
 
 Run from the project folder:   python tools/check_site.py
 Confirms that every paper, coauthor, abstract, link, and personal link in
-the content file actually appears in each design, and that no template
+the content file actually appears on the finished site, and that no template
 placeholder was left unfilled. With --links it also requests every
 external link and reports the response.
 """
@@ -16,7 +16,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "mockups"
+OUT = ROOT / "docs"
 
 
 def tidy(text: str) -> str:
@@ -44,7 +44,7 @@ def main() -> int:
             must_href.append(link["url"])
 
     problems = 0
-    designs = sorted(d for d in OUT.iterdir() if d.is_dir() and d.name != "assets")
+    designs = [OUT]   # the finished site
     for design in designs:
         pages = sorted(design.glob("*.html"))
         raw = "".join(p.read_text(encoding="utf-8") for p in pages)
@@ -55,12 +55,12 @@ def main() -> int:
         missing_href = [h for h in must_href if h not in hrefs]
         # a leftover template placeholder looks like {{name}}; BibTeX's {{Title}} braces are not one
         leftovers = re.findall(r"\{\{\s*[a-z_0-9]+\s*\}\}", raw)
-        cv_ok = any(h.endswith(person["cv_file"]) for h in hrefs)
+        cv_ok = any(h.endswith(person["cv_file"]) for h in hrefs) and (OUT / "files" / person["cv_file"]).is_file()
         email_ok = f'data-u="{person["email_user"]}"' in raw
         bib_ok = raw.count('class="bib-entry"') == len(papers)   # one BibTeX entry per paper
 
         status = "OK" if not (missing_text or missing_href or leftovers) and cv_ok and email_ok and bib_ok else "PROBLEM"
-        print(f"design {design.name}: {status}  ({len(pages)} page(s), {len(must_text)} text items, {len(must_href)} links checked)")
+        print(f"site: {status}  ({len(pages)} page(s), {len(must_text)} text items, {len(must_href)} links checked)")
         for t in missing_text:
             print(f"   missing text: {t[:70]}")
         for h in missing_href:
@@ -68,7 +68,7 @@ def main() -> int:
         for left in leftovers:
             print(f"   unfilled placeholder: {left}")
         if not cv_ok:
-            print("   no CV link found")
+            print("   CV link or CV file missing")
         if not email_ok:
             print("   no email link found")
         if not bib_ok:
