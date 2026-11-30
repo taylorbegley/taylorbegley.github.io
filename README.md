@@ -1,6 +1,8 @@
 # taylorbegley.com
 
-The source for Taylor Begley's academic website. Nothing here is online yet.
+The source for Taylor Begley's academic website. A preview is hosted at
+<https://taylorbegley.github.io>; it has not yet replaced the site at
+<https://www.taylorbegley.com>.
 
 ## Where things are
 
