@@ -20,6 +20,7 @@ import shutil
 import sys
 import tomllib
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content" / "site.toml"
@@ -378,6 +379,8 @@ def build() -> None:
         f'User-agent: *\nAllow: /\n\nSitemap: {site["url"]}/sitemap.xml\n', encoding="utf-8", newline="\n"
     )
     (OUT / ".nojekyll").write_text("", encoding="utf-8")   # tells GitHub to serve the files exactly as they are
+    # CNAME tells GitHub which web address this site answers to (taken from url in site.toml).
+    (OUT / "CNAME").write_text(urlsplit(site["url"]).hostname + "\n", encoding="utf-8", newline="\n")
 
     if not indexable:
         print("Note: search engines are asked NOT to list this site (indexable = false in site.toml).")
